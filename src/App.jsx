@@ -49,7 +49,7 @@ function App(){
                         <Link to="/contact">Contact</Link>
                       </ul>
                       <button className="btn" onClick={Toggletheme}>{isDark? <img src={light} /> : <img className="dark" src={dark}/> } </button>
-                      <a className="hireMe" href="#contact">Hire me</a>
+                      {/* <a className="hireMe" href="#contact">Hire me</a> */}
                       {/* <button ><a href="#"></a> </button> */}
                  </nav>
 
