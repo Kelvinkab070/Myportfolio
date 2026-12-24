@@ -256,14 +256,15 @@ header {
 /* ===Peoject Section ===== */
 
 .projectSec{
+  max-width: 100%;
+  margin: auto 10px;
   margin-top: 5rem;
   font-size: 2rem;
   scroll-behavior: smooth;
-  transition: all 2s ease-in;
+  /* transition: all 2s ease-in; */
   scroll-margin-top: 5em;
 }
 .projects{
-  max-width: 100%;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
@@ -745,15 +746,27 @@ footer{
   width: 100%;
 }
 
-.projects{
+/* PROJECT5 MOBILE */
+.projectSec{
+  max-width: 100%;
   display: flex;
   flex-direction: column;
-  max-width: 100%;
-  margin: 1rem auto;
-  /* grid-template-columns: repeat(1, 1fr); */
-  gap: 15px;
- 
+  justify-content: center;
+  margin-top: 5rem;
+  font-size: 1.5rem;
+  scroll-behavior: smooth;
+  transition: all 2s ease-in;
+  scroll-margin-top: 5em;
 }
+
+.projects{
+  display: grid;
+  margin: 0.8rem auto;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 20px;
+}
+
+
 .card{
   margin-top: 2rem;
   border-radius: 10px;
@@ -971,7 +984,7 @@ footer{
 /* Small mobile screens */
 @media screen and (max-width: 400px) {
   .main_sect {
-    max-width: 400px;
+    max-width: var(--max-width);
     margin: 0 20px;
   }
   .alien_text {
