@@ -131,6 +131,8 @@ function Home(){
                     </div>
                 </section>
 
+                <div className="divAboutCross"></div>
+
                  {/* ===== About Me Section ===== */}
                 <article id="about" className="Aboutme">
                      <h3> About Me</h3>
@@ -178,11 +180,11 @@ function Home(){
 
                 <div id="contact" className="connect">
                    <div className="viaArrow">
-                    <Link className="LinkReactout" to="/contact">Reach out to us</Link>
+                    <Link className="LinkReactout" to="/contact">Reach out</Link>
                     <Link to="/contact"><img  className="LinkReact" src={arrow} alt="" /></Link>
                    </div>
                     <div>
-                      <a href="#email">ayodeleabiodun070@gmail.com</a>
+                      <a className="ReactoutEmail" href="#email">ayodeleabiodun070@gmail.com</a>
                       <div className="ConnetVia">
                            <a href=""><img src={git} alt="" /></a>
                            <a href=""><img src={x} alt="" /></a>

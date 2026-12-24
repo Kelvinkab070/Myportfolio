@@ -12,7 +12,7 @@ const Project = () => {
         link:"https://todo-list-mylist.vercel.app/",
         title:"todoList",
         description:'todoList for day to do activities',
-        stack:['react.js','javascript','CSS','Html'],
+        stack:['react.js','javascript','CSS'],
         current:"working"
       },
       {
@@ -28,7 +28,7 @@ const Project = () => {
         link:"https://weatherapp-lake-tau.vercel.app/",
         title:"weather App",
         description:'active weathet app ',
-        stack:['react.js','javascript','CSS','Html','tailwind'],
+        stack:['react.js','javascript','tailwind'],
         current:'Building'
       },
       {
@@ -36,7 +36,7 @@ const Project = () => {
         link:"https://weatherapp-lake-tau.vercel.app/",
         title:"weather App",
         description:'active weathet app ',
-        stack:['react.js','javascript','CSS','Html','tailwind'],
+        stack:['react.js','tailwind','typeScript'],
         current:'Building'
       }
     ]
