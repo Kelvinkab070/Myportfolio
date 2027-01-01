@@ -1,6 +1,7 @@
 import React from "react"
 import { Link } from "react-router-dom"
 import { useState } from "react"
+import {delay, motion} from "framer-motion"
 import alien from '../assets/Alien.jpeg'
 import abey from '../assets/abey.jpeg'
 import synck from '../assets/sync.svg'
@@ -11,6 +12,7 @@ import learn from '../assets/learningapp.png'
 import todo from '../assets/todolist.png'
 import weather from '../assets/weatherimg.png'
 import arrow from '../assets/arrow.svg'
+import webdesign from '../assets/SJ Design.png'
 
 
 function Home(){
@@ -22,14 +24,32 @@ function Home(){
        setRol(!rol);
     }
 
+    /* ======= INVEW ======= */
+    const variantContainer = {
+      initial : {
+        opacity:0, 
+        y:100
+      },
+      whileInView : {
+        opacity:1,
+        y:0,
+      },
+      viewport:{
+        once:false,
+        transition:{
+          duration:1
+        }
+      }
+    }
+
    /* ======= Projects ======= */
     const project = [
     {
       img:`${todo}`,
       link:"https://todo-list-mylist.vercel.app/",
       title:"todoList",
-      description:'todoList for day to do activities',
-      stack:['react.js','javascript','CSS','Html'],
+      description:'todoList for day to day activities',
+      stack:['react.js','javascript','Html'],
       current:"working"
     },
     {
@@ -37,7 +57,7 @@ function Home(){
       link:"https://learningapp-black.vercel.app/",
       title:"learning App",
       description:'A,B,C learning app for the kids',
-      stack:['react.js','javascript','CSS','Html'],
+      stack:['react.js','javascript'],
       current:'Building'
     },
     {
@@ -45,22 +65,27 @@ function Home(){
       link:"https://weatherapp-lake-tau.vercel.app/",
       title:"weather App",
       description:'active weathet app ',
-      stack:['react.js','javascript','CSS','Html','tailwind'],
+      stack:['react.js','typeScript','tailwind'],
       current:'Building'
     },
     {
-      img:`${weather}`,
-      link:"https://weatherapp-lake-tau.vercel.app/",
-      title:"weather App",
-      description:'active weathet app ',
-      stack:['react.js','javascript','CSS','Html','tailwind'],
-      current:'Building'
+      img:`${webdesign}`,
+      link:"https://kelvinkab070.github.io/positivuz/#",
+      title:"SJ Web Design",
+      description:'just a fontend web design for SJ Design world',
+      stack:['html','tailwind','css'],
+      current:'working'
     }
   ]
 
     return(
         <div>
-           
+              <motion.section
+                initial = {{opacity:0, y:30}}
+                whileInView={{opacity:1, y:0}}
+                viewport={{once:false, amount:0.3}}
+                transition={{duration:0.2}}
+              >
                 <header>
                     <section >
                        <p className="homeHead">Hi! I'm Ayodele Abiodun, a</p>
@@ -70,9 +95,15 @@ function Home(){
                 </header>
 
                 <header className="Header_mobile">
-                    <div className="AlienDiv">
-                      <button onClick={rotateBtn} className="sync_btn"> <img className={`${rol? 'inclick' : 'outClick'}`} src={synck} alt="" /></button>
-                        <img className="alien" src={img} alt="" />
+                    <div
+                     className="AlienDiv">
+                        <motion.button
+                          drag
+                          dragConstraints = {{left:0, right:0, top:0, bottom:0}}
+                          dragElastic = {5}
+                         onClick={rotateBtn} className="sync_btn"> <img className={`${rol? 'inclick' : 'outClick'}`} src={synck} alt="" />
+                        </motion.button>                        
+                        <img className="alien" src={img} alt="" />                     
                     </div>
                    
                     <div className="alien_text">
@@ -81,12 +112,17 @@ function Home(){
                         <p className="HeaderPP">I build clean, performat, and accessible web experiences, focused on React, Javascript and mordern web technologies</p>
                     </div>
                 </header>
+              </motion.section>
 
-                <div className="reactOut">
+                <motion.div
+                    variants={variantContainer}
+                    initial="hidden"
+                    animate="visible"
+                  className="reactOut">
                      <a  href=""><img src={git} alt="" /></a>
                      <a href=""><img src={x} alt="" /></a>
                      <a href=""><img src={linked} alt="" /></a>
-                </div>
+                </motion.div>
 
                  {/* ======= View Project && CV ======= */}
 
@@ -96,7 +132,13 @@ function Home(){
                     </div>
 
                      {/* ===== Project Section ====== */}
-                <section  className="projectSec">
+                <motion.section
+                  initial = {{opacity:0, y:50}}
+                  whileInView={{opacity:1, y:0}}
+                  viewport={{once:false, amount:0.3}}
+                  transition={{duration:0.8}}
+
+                  className="projectSec">
                     <h3>Project</h3>
                     <div className="projects">
                       {
@@ -117,7 +159,7 @@ function Home(){
                                 }
                               </div>
                                <div className="Golive">
-                                    <a href={item.link}>Go Live</a>
+                                    <a className="linkGolive" href={item.link}>Go Live</a>
                                     <div className="current">
                                         <span className="currentDot"></span>
                                         <span className="currentItem">{item.current}</span>
@@ -129,12 +171,18 @@ function Home(){
                         ))
                       }
                     </div>
-                </section>
+                </motion.section>
 
                 <div className="divAboutCross"></div>
 
                  {/* ===== About Me Section ===== */}
-                <article id="about" className="Aboutme">
+                <motion.article
+                  initial = {{opacity:0, y:50}}
+                  whileInView={{opacity:1, y:0}}
+                  viewport={{once:false, amount:0.3}}
+                  transition={{duration:0.8}}
+
+                 id="about" className="Aboutme">
                      <h3> About Me</h3>
                      <div className="about">
                          <p> I'm a passionate Frontend Developer with a strong interest in modern
@@ -149,10 +197,16 @@ function Home(){
                      <div className="aboutLink">
                        <Link className="LinkView"  to="/about">know more</Link>
                      </div>
-                </article>
+                </motion.article>
 
                   {/* ===== Stack =====  */}
-                <section className="allStact">
+                <motion.section
+                   initial = {{opacity:0, y:50}}
+                   whileInView={{opacity:1, y:0}}
+                   viewport={{once:false, amount:0.3}}
+                   transition={{duration:0.8}}
+
+                 className="allStact">
                    <p>My Stacks</p>
                      <div className="allStactItem1">
                          <span>JavaScript</span>
@@ -166,7 +220,7 @@ function Home(){
                          <span>node.js</span>
                          <span>Html</span>
                      </div>
-                </section>
+                </motion.section>
 
 
                  {/* ====== Let's Build ====== */}

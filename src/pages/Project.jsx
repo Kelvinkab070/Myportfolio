@@ -1,8 +1,8 @@
-import React from 'react'
-import linked from '../assets/linkedin.png'
 import learn from '../assets/learningapp.png'
 import todo from '../assets/todolist.png'
 import weather from '../assets/weatherimg.png'
+import webdesign from '../assets/SJ Design.png'
+
 
 
 const Project = () => {
@@ -11,8 +11,8 @@ const Project = () => {
         img:`${todo}`,
         link:"https://todo-list-mylist.vercel.app/",
         title:"todoList",
-        description:'todoList for day to do activities',
-        stack:['react.js','javascript','CSS'],
+        description:'todoList for day to day activities',
+        stack:['react.js','javascript','html'],
         current:"working"
       },
       {
@@ -20,7 +20,7 @@ const Project = () => {
         link:"https://learningapp-black.vercel.app/",
         title:"learning App",
         description:'A,B,C learning app for the kids',
-        stack:['react.js','javascript','CSS','Html'],
+        stack:['react.js','javascript'],
         current:'Building'
       },
       {
@@ -28,16 +28,16 @@ const Project = () => {
         link:"https://weatherapp-lake-tau.vercel.app/",
         title:"weather App",
         description:'active weathet app ',
-        stack:['react.js','javascript','tailwind'],
+        stack:['react.js','typeScript','tailwind'],
         current:'Building'
       },
       {
-        img:`${weather}`,
-        link:"https://weatherapp-lake-tau.vercel.app/",
-        title:"weather App",
-        description:'active weathet app ',
-        stack:['react.js','tailwind','typeScript'],
-        current:'Building'
+        img:`${webdesign}`,
+        link:"https://kelvinkab070.github.io/positivuz/#",
+        title:"SJ Web Design",
+        description:'just a fontend web design for SJ Design world',
+        stack:['html','tailwind','css'],
+        current:'working'
       }
     ]
   return (

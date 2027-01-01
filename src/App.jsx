@@ -1,6 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import { Routes, Route, Link } from "react-router-dom";
+import {easeIn, motion, spring} from "framer-motion"
 import light from './assets/lightMode.svg'
 import dark from './assets/darkMode.svg'
 import Home from './pages/Home'
@@ -37,11 +38,19 @@ function App(){
      <main className="App">
               <section className="main_sect">
 
-                 <nav id="home" className="navbar">
+                 <motion.nav
+                   initial = {{opacity:0, y:-100}}
+                   animate = {{opacity:1, y:0, transition:{
+                      type:spring, duration:3, delay:0.2, ease:{
+                        easeIn
+                      }
+                   }}}
+                  id="home" className="navbar">
                       <div className="logo">
                             <span className="spanDot"></span>
                             <span>abiodun</span>
                       </div>
+
                       <ul className="navlink">
                         <Link id="#home" to="/">Home</Link>
                         <a href="#project">Project</a>
@@ -49,7 +58,7 @@ function App(){
                         <Link to="/contact">Contact</Link>
                       </ul>
                       <button className="btn" onClick={Toggletheme}>{isDark? <img src={light} /> : <img className="dark" src={dark}/> } </button>
-                 </nav>
+                 </motion.nav>
 
                   <Routes>
                      <Route path="/" element={<Home />} />
@@ -58,6 +67,11 @@ function App(){
                      <Route path="/document" element={<Cv />} />
                      <Route path="/contact" element={<Contact />} />
                  </Routes>
+
+                 <section className="background_effect">
+                     <div className="eff1"></div>
+                     <div className="eff2"></div>
+                 </section>
    
                 
 
@@ -67,7 +81,14 @@ function App(){
                 </footer>
 
                 {/* Mobile Nav bar */}
-                <section className="mobileNavbar">
+                <motion.section
+                   initial = {{opacity:0}}
+                   animate = {{opacity:1, transition:{duration:5, delay:2,  ease:{
+                      easeIn
+                     }
+                   }}}
+
+                 className="mobileNavbar">
                   <div className="mobile_bar">
                       <Link to="/" ><img className="MbLik" src={home} alt="home icon" /></Link>
                       <a href="#project"><img className="MbLik" src={project} alt="project icon" /></a>
@@ -75,7 +96,7 @@ function App(){
                       <a href="#contact"><img className="MbLik" src={contact} alt="contact icon" /></a>
                       <button className="btnn" onClick={Toggletheme}>{isDark? <img className={`${click? "onn":"off"}`} src={light} /> : <img className="dark" src={dark}/> } </button>
                   </div>
-                </section>
+                </motion.section>
            </section>
     </main>
   )

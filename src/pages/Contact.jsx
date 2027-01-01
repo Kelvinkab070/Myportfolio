@@ -31,7 +31,7 @@ const Contact = () => {
               </div>
               <div className='formMessage'>
                  <label>Message;</label>
-                 <textarea placeholder='whats on your mind' name="" id="">kdkvn</textarea>
+                 <textarea placeholder='whats on your mind' name="" id=""></textarea>
               </div>
               <button className='formMessageBtn'>send</button>
            </form>

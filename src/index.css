@@ -26,6 +26,87 @@
   --bg-ca: #20263834;
 }
 
+/* ===== BACKGROUND COLOR EFFECT =====  */
+.background_effect{
+  position: relative;
+  width: 100%;
+  margin: auto 1rem;
+}
+.eff1{
+  position: fixed;
+  height: 350px;
+  width: 350px;
+  top: 50px;
+  background: radial-gradient(circle, #00e5ff7c 0%, #1745ff3f 35%, brown 25%, #8c00ff5b 35%, transparent 15%);
+  z-index: -1000;
+  filter: blur(80px);
+  opacity: 0.1;
+  border-radius: 50%;
+  z-index: -1000;
+  animation-name: anime1;
+  animation-delay: 2s;
+  animation-duration: 10s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes anime1 {
+   0%{
+     opacity: 0.5;
+     transform: translateY(0px);
+   }
+   50%{
+    opacity: 1;
+    scale: 1.2;
+     transform: translateX(-100px);
+   }
+   75%{
+    opacity: 0.6;
+    transform: scale(1.5);
+    transform: translateX(50px);
+   }
+   100%{
+     opacity: 0.5;
+     transform: translateX(0px);
+   }
+}
+.eff2{
+  position: fixed;
+  height: 350px;
+  width:350px;
+  background: radial-gradient(circle, #00e5ff94 0%, #1745ff67 35%, brown 25%, #8c00ff93 35%, transparent 15%);
+  bottom: 0;
+  filter: blur(80px);
+  justify-self: center;
+  z-index: -1000;
+  opacity: 0.1;
+  border-radius: 50%;
+  animation: anime2 20s ease-in-out infinite alternate;
+}
+@keyframes anime2 {
+   0%{
+     opacity: 0.5;
+     transform: translateY(0px);
+   }
+   50%{
+    opacity: 1;
+    scale: 1.5;
+    transform: translateX(-100px);
+    transition: all 2s;
+   }
+   75%{
+    opacity: 0.6;
+    transform: scale(1.2);
+    transform: translateX(100px);
+    transition: all 2s;
+   }
+   100%{
+     opacity: 0.5;
+     transform: translateX(0px);
+   }
+}
+
+
+
 body.dark {
   background-color: var(--bg);
   color: var(--text);
@@ -39,10 +120,11 @@ body.light {
 }
 body, main, html{
   scroll-behavior: smooth;
-  transition: all 0.5s ease;
   position: relative;
-   scroll-margin-top: 2em;
+  scroll-margin-top: 2em;
+
 }
+
 
 /* App */
 .App {
@@ -57,6 +139,7 @@ body, main, html{
   max-width: var(--max-width);
   margin: 0 auto;
   scroll-margin-top: 2em;
+  position: relative;
 }
 
 .logo {
@@ -315,11 +398,16 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* justify-content: center; */
+  text-decoration: none;
+}
+.linkGolive{
+  text-decoration: none;
+  
 }
 .Golive a{
-  font-size: .7em;
+  font-size: 0.7em;
   text-decoration: none;
+  color: var(--mono);
 }
 
 .current{
